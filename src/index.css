@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #23252b;
+  background: #fbf8f3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.32em] uppercase text-gold-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-graphite px-7 py-3.5 text-sm font-medium tracking-wide text-ivory shadow-soft transition-all duration-300 hover:bg-black hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-graphite/15 bg-white/70 px-7 py-3.5 text-sm font-medium tracking-wide text-graphite backdrop-blur transition-all duration-300 hover:border-graphite/40 hover:bg-white;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 px-7 py-3.5 text-sm font-medium tracking-wide text-graphite shadow-glow transition-all duration-300 hover:from-gold-200 hover:to-gold-500;
+  }
+
+  .card-elegant {
+    @apply rounded-3xl border border-graphite/10 bg-white/85 backdrop-blur-sm shadow-card transition-all duration-300;
+  }
+
+  .input-elegant {
+    @apply w-full rounded-xl border border-graphite/15 bg-white/80 px-4 py-3 text-sm text-graphite placeholder:text-graphite/40 outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-300/40;
+  }
+
+  .label-elegant {
+    @apply text-xs font-medium tracking-[0.18em] uppercase text-graphite/60;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl text-graphite leading-tight;
+  }
+
+  .divider-gold::after {
+    content: "";
+    @apply mt-3 block h-px w-12 bg-gradient-to-r from-gold-500 to-transparent;
+  }
+
+  .grain {
+    background-image: radial-gradient(
+      rgba(35, 37, 43, 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s ease-out both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4efe7;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9b96a;
+  border-radius: 8px;
+  border: 2px solid #f4efe7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b6873a;
+}
